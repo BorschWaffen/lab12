@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Про проєкт «Каталог фільмів та серіалів»: призначення, обробка колекцій, доступність та контакти.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Про проєкт — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header page-shell__header" id="top">
+      <p class="site-header__brand">Каталог фільмів та серіалів</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+        <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+        <button class="button button--primary" type="submit">Знайти</button>
+      </form>
+    </header>
+
+    <main class="page-main page-shell__main" id="main-content">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="index.html">Каталог</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Про проєкт</li>
+        </ol>
+      </nav>
+
+      <h1>Про проєкт</h1>
+
+      <nav class="toc" aria-label="Зміст сторінки">
+        <p class="toc__title">На цій сторінці:</p>
+        <ul class="toc__list">
+          <li><a href="#overview">Призначення каталогу</a></li>
+          <li><a href="#architecture">Архітектура та обробка даних</a></li>
+          <li><a href="#faq">Часті запитання</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <section class="content-section" id="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Призначення каталогу</h2>
+        <p>Вебпроєкт «Каталог фільмів та серіалів» реалізує інтерактивний каталог із пошуком за текстом, фільтрацією за категорією, сортуванням за кількома критеріями, динамічною статистикою та сторінкою деталей.</p>
+        <p>Вихідний масив позицій залишається незмінним, а стан інтерфейсу зберігається в одному об’єкті та керує рендером сторінки.</p>
+      </section>
+
+      <section class="content-section" id="architecture" aria-labelledby="architecture-heading">
+        <h2 id="architecture-heading">Архітектура та обробка даних</h2>
+        <ul class="feature-list">
+          <li class="feature-list__item"><strong>Чисті функції без мутації:</strong> пошук, фільтрація та сортування (через <code>toSorted</code> і <code>Intl.Collator('uk-UA')</code>) повертають новий масив без зміни вихідних даних.</li>
+          <li class="feature-list__item"><strong>Статистика через <code>reduce</code>:</strong> обчислює кількість позицій, середню, мінімальну й максимальну вартість, середню тривалість, доступність та розподіл за категоріями.</li>
+          <li class="feature-list__item"><strong>Безпечне виділення та <code>debounce</code>:</strong> збіги в назвах виділяються елементом <code>&lt;mark&gt;</code> без <code>innerHTML</code>, а введення в полі пошуку обробляється із затримкою.</li>
+        </ul>
+      </section>
+
+      <section class="content-section" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Часті запитання</h2>
+
+        <details class="faq-item">
+          <summary class="faq-item__summary">Як працює фільтрація та скидання фільтрів?</summary>
+          <p class="faq-item__text">Введення в пошуку оновлює список після короткої паузи, а вибір категорії чи сортування застосовується одразу. Кнопка «Скинути фільтри» повертає стан до початкового.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__summary">Що показується, коли за фільтрами нічого не знайдено?</summary>
+          <p class="faq-item__text">Відображається контекстне повідомлення із запитом користувача й обраною категорією та кнопка швидкого скидання фільтрів.</p>
+        </details>
+      </section>
+
+      <section class="content-section" id="contacts" aria-labelledby="contacts-heading">
+        <h2 id="contacts-heading">Контакти</h2>
+        <address class="contact-card">
+          <p>Автор проєкту: Трапезніков Максим Валерійович (група ІН-42, СумДУ)</p>
+          <p>Електронна пошта: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+        </address>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell__footer" id="footer">
+      <p class="site-footer__item">Контакти: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+      <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+      <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+      <p class="site-footer__item"><a href="#top">Догори</a></p>
+    </footer>
+  </div>
+</body>
+</html>

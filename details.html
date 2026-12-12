@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Детальна інформація про обраний фільм або серіал каталогу.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Деталі позиції — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header page-shell__header" id="top">
+      <p class="site-header__brand">Каталог фільмів та серіалів</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+        <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+        <button class="button button--primary" type="submit">Знайти</button>
+      </form>
+    </header>
+
+    <main class="page-main page-shell__main" id="main-content">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="index.html">Каталог</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Деталі позиції</li>
+        </ol>
+      </nav>
+
+      <div id="details-container"></div>
+    </main>
+
+    <footer class="site-footer page-shell__footer" id="footer">
+      <p class="site-footer__item">Контакти: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+      <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+      <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+      <p class="site-footer__item"><a href="#top">Догори</a></p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/details-page.js"></script>
+</body>
+</html>

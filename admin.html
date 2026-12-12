@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Адміністрування каталогу фільмів та серіалів: перегляд позицій та перехід до створення й редагування.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Адміністрування — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header page-shell__header" id="top">
+      <p class="site-header__brand">Каталог фільмів та серіалів</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="admin.html" aria-current="page">Адміністрування</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+        <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+        <button class="button button--primary" type="submit">Знайти</button>
+      </form>
+    </header>
+
+    <main class="page-main page-shell__main" id="main-content">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="index.html">Каталог</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Адміністрування</li>
+        </ol>
+      </nav>
+
+      <h1>Адміністрування каталогу</h1>
+
+      <section class="content-section" aria-labelledby="actions-heading">
+        <h2 id="actions-heading">Керування позиціями</h2>
+        <p>На поточному етапі дані каталогу зберігаються у модулі <code>js/data.js</code>, а сторінки адміністрування та редагування представляють структуру полів моделі.</p>
+        <div class="form__actions">
+          <a class="button button--primary" href="admin-edit.html">Додати позицію</a>
+          <a class="button button--secondary" href="index.html">Переглянути каталог</a>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="items-table-heading">
+        <h2 id="items-table-heading">Позиції каталогу (модель даних)</h2>
+        <table class="data-table">
+          <caption class="data-table__caption">Приклади позицій із модуля даних</caption>
+          <thead>
+            <tr class="data-table__row">
+              <th class="data-table__header" scope="col">ID</th>
+              <th class="data-table__header" scope="col">Назва</th>
+              <th class="data-table__header" scope="col">Категорія</th>
+              <th class="data-table__header data-table__header--num" scope="col">Вартість</th>
+              <th class="data-table__header" scope="col">Статус</th>
+              <th class="data-table__header" scope="col">Дії</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="data-table__row">
+              <th class="data-table__header" scope="row">m1</th>
+              <td class="data-table__cell">Єдність галактики</td>
+              <td class="data-table__cell">Наукова фантастика</td>
+              <td class="data-table__cell data-table__cell--num"><data value="180">180 ₴</data></td>
+              <td class="data-table__cell"><data class="status-badge" value="true">Доступно</data></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a class="table-actions__link" href="details.html?id=m1">Деталі</a>
+                  <a class="table-actions__link" href="admin-edit.html?id=m1">Редагувати</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="data-table__row">
+              <th class="data-table__header" scope="row">m2</th>
+              <td class="data-table__cell">Історія одного рішення</td>
+              <td class="data-table__cell">Драма</td>
+              <td class="data-table__cell data-table__cell--num"><data value="150">150 ₴</data></td>
+              <td class="data-table__cell"><data class="status-badge" value="true">Доступно</data></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a class="table-actions__link" href="details.html?id=m2">Деталі</a>
+                  <a class="table-actions__link" href="admin-edit.html?id=m2">Редагувати</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="data-table__row">
+              <th class="data-table__header" scope="row">m3</th>
+              <td class="data-table__cell">Їхній останній сигнал</td>
+              <td class="data-table__cell">Трилер</td>
+              <td class="data-table__cell data-table__cell--num"><data value="140">140 ₴</data></td>
+              <td class="data-table__cell"><data class="status-badge status-badge--unwatched" value="false">Недоступно</data></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a class="table-actions__link" href="details.html?id=m3">Деталі</a>
+                  <a class="table-actions__link" href="admin-edit.html?id=m3">Редагувати</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell__footer" id="footer">
+      <p class="site-footer__item">Контакти: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+      <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+      <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+      <p class="site-footer__item"><a href="#top">Догори</a></p>
+    </footer>
+  </div>
+</body>
+</html>

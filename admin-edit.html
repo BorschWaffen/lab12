@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Редагування позиції каталогу фільмів та серіалів із клієнтською валідацією та попереднім переглядом.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Редагування позиції — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header page-shell__header" id="top">
+      <p class="site-header__brand">Каталог фільмів та серіалів</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+        <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+        <button class="button button--primary" type="submit">Знайти</button>
+      </form>
+    </header>
+
+    <main class="page-main page-shell__main" id="main-content">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="index.html">Каталог</a></li>
+          <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Редагування позиції</li>
+        </ol>
+      </nav>
+
+      <div id="edit-page-container">
+        <h1>Редагування позиції</h1>
+
+        <div id="error-summary" hidden></div>
+
+        <section class="content-section" aria-labelledby="edit-form-heading">
+          <h2 id="edit-form-heading">Параметри позиції моделі</h2>
+
+          <form class="form-grid" id="admin-edit-form" action="admin.html" method="get">
+            <input type="hidden" id="item-id" name="id">
+
+            <fieldset class="form__fieldset form__fieldset--full">
+              <legend class="form__legend">Основні дані</legend>
+              <div class="form-grid">
+                <div class="form__row">
+                  <label class="form__label" for="item-title">Назва (<code>title</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-title"
+                    name="title"
+                    type="text"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                    aria-describedby="item-title-hint item-title-error"
+                    placeholder="Назва фільму або серіалу"
+                  >
+                  <p id="item-title-hint" class="form__hint">Від 2 до 100 символів; назва має бути унікальною в каталозі.</p>
+                  <p id="item-title-error" class="form__error" data-error-for="title"></p>
+                </div>
+
+                <div class="form__row">
+                  <label class="form__label" for="item-category">Категорія (<code>category</code>)</label>
+                  <select
+                    class="form__field"
+                    id="item-category"
+                    name="category"
+                    required
+                    aria-describedby="item-category-hint item-category-error"
+                  >
+                    <option value="Наукова фантастика">Наукова фантастика</option>
+                    <option value="Драма">Драма</option>
+                    <option value="Трилер">Трилер</option>
+                    <option value="Комедія">Комедія</option>
+                    <option value="Документальне">Документальне</option>
+                  </select>
+                  <p id="item-category-hint" class="form__hint">Оберіть жанрову категорію стрічки.</p>
+                  <p id="item-category-error" class="form__error" data-error-for="category"></p>
+                </div>
+
+                <div class="form__row">
+                  <label class="form__label" for="item-release-year">Рік релізу (<code>releaseYear</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-release-year"
+                    name="releaseYear"
+                    type="number"
+                    min="1888"
+                    max="2027"
+                    step="1"
+                    required
+                    aria-describedby="item-year-hint item-year-error"
+                  >
+                  <p id="item-year-hint" class="form__hint">Рік у межах від 1888 до 2027.</p>
+                  <p id="item-year-error" class="form__error" data-error-for="releaseYear"></p>
+                </div>
+
+                <div class="form__row">
+                  <label class="form__label" for="item-added-at">Дата додавання (<code>addedAt</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-added-at"
+                    name="addedAt"
+                    type="date"
+                    required
+                    aria-describedby="item-added-at-hint item-added-at-error"
+                  >
+                  <p id="item-added-at-hint" class="form__hint">Формат РРРР-ММ-ДД; дата не може бути в майбутньому.</p>
+                  <p id="item-added-at-error" class="form__error" data-error-for="addedAt"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__fieldset form__fieldset--full">
+              <legend class="form__legend">Числові показники, формат та доступність</legend>
+              <div class="form-grid">
+                <div class="form__row">
+                  <label class="form__label" for="item-price">Вартість, грн (<code>price</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-price"
+                    name="price"
+                    type="number"
+                    min="0"
+                    max="10000"
+                    step="1"
+                    required
+                    aria-describedby="item-price-hint item-price-error"
+                  >
+                  <p id="item-price-hint" class="form__hint">Від 0 до 10 000 грн.</p>
+                  <p id="item-price-error" class="form__error" data-error-for="price"></p>
+                </div>
+
+                <div class="form__row">
+                  <label class="form__label" for="item-duration">Тривалість, хв (<code>durationMinutes</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-duration"
+                    name="durationMinutes"
+                    type="number"
+                    min="1"
+                    max="600"
+                    step="1"
+                    required
+                    aria-describedby="item-duration-hint item-duration-error"
+                  >
+                  <p id="item-duration-hint" class="form__hint">Від 1 до 600 хвилин.</p>
+                  <p id="item-duration-error" class="form__error" data-error-for="durationMinutes"></p>
+                </div>
+
+                <div class="form__row">
+                  <label class="form__label" for="item-seasons-count">Кількість сезонів (<code>seasonsCount</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-seasons-count"
+                    name="seasonsCount"
+                    type="number"
+                    min="1"
+                    max="50"
+                    step="1"
+                    aria-describedby="item-seasons-hint item-seasons-error"
+                  >
+                  <p id="item-seasons-hint" class="form__hint">Обов’язкове число (1–50) для серіалу; для фільму залиште порожнім.</p>
+                  <p id="item-seasons-error" class="form__error" data-error-for="seasonsCount"></p>
+                </div>
+
+                <div class="form__row">
+                  <span class="form__label">Тип та доступність</span>
+                  <div class="form__choices">
+                    <label class="form__choice-label">
+                      <input
+                        class="form__choice"
+                        id="item-is-series"
+                        type="checkbox"
+                        name="isSeries"
+                        aria-describedby="item-is-series-hint item-is-series-error"
+                      >
+                      Формат «Серіал» (<code>isSeries</code>)
+                    </label>
+                    <label class="form__choice-label">
+                      <input
+                        class="form__choice"
+                        id="item-in-stock"
+                        type="checkbox"
+                        name="inStock"
+                        aria-describedby="item-in-stock-hint item-in-stock-error"
+                      >
+                      Доступно до перегляду (<code>inStock</code>)
+                    </label>
+                  </div>
+                  <p id="item-is-series-hint" class="form__hint">Позначте, якщо позиція є серіалом.</p>
+                  <p id="item-is-series-error" class="form__error" data-error-for="isSeries"></p>
+                  <p id="item-in-stock-hint" class="form__hint">Позначає поточну доступність позиції.</p>
+                  <p id="item-in-stock-error" class="form__error" data-error-for="inStock"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__fieldset form__fieldset--full">
+              <legend class="form__legend">Зображення та описи</legend>
+              <div class="form-grid">
+                <div class="form__row">
+                  <label class="form__label" for="item-image">Шлях до постера (<code>image</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-image"
+                    name="image"
+                    type="text"
+                    required
+                    aria-describedby="item-image-hint item-image-error"
+                    placeholder="Наприклад: images/dune2.jpg"
+                  >
+                  <p id="item-image-hint" class="form__hint">Відносний шлях до зображення в каталозі <code>images/</code>.</p>
+                  <p id="item-image-error" class="form__error" data-error-for="image"></p>
+                </div>
+
+                <div class="form__row">
+                  <label class="form__label" for="item-image-alt">Альтернативний текст (<code>imageAlt</code>)</label>
+                  <input
+                    class="form__field"
+                    id="item-image-alt"
+                    name="imageAlt"
+                    type="text"
+                    minlength="5"
+                    maxlength="200"
+                    required
+                    aria-describedby="item-image-alt-hint item-image-alt-error"
+                    placeholder="Опис вмісту постера"
+                  >
+                  <p id="item-image-alt-hint" class="form__hint">Щонайменше 5 символів; описує візуальний зміст постера.</p>
+                  <p id="item-image-alt-error" class="form__error" data-error-for="imageAlt"></p>
+                </div>
+
+                <div class="form__row form__row--full">
+                  <label class="form__label" for="item-summary">Короткий опис (<code>summary</code>)</label>
+                  <input
+                    class="form__field form__field--wide"
+                    id="item-summary"
+                    name="summary"
+                    type="text"
+                    minlength="10"
+                    maxlength="240"
+                    required
+                    aria-describedby="item-summary-hint item-summary-error"
+                    placeholder="Короткий опис для картки"
+                  >
+                  <p id="item-summary-hint" class="form__hint">Від 10 до 240 символів без зайвих пробілів.</p>
+                  <p id="item-summary-error" class="form__error" data-error-for="summary"></p>
+                </div>
+
+                <div class="form__row form__row--full">
+                  <label class="form__label" for="item-description">Повний опис (<code>description</code>)</label>
+                  <textarea
+                    class="form__field form__field--wide"
+                    id="item-description"
+                    name="description"
+                    rows="4"
+                    minlength="15"
+                    maxlength="1200"
+                    required
+                    aria-describedby="item-description-hint item-description-error"
+                    placeholder="Детальний опис фільму або серіалу"
+                  ></textarea>
+                  <p id="item-description-hint" class="form__hint">Від 15 до 1200 символів без зайвих пробілів.</p>
+                  <p id="item-description-error" class="form__error" data-error-for="description"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form__actions form__actions--full">
+              <button class="button button--primary" type="submit">Зберегти зміни</button>
+              <button class="button button--secondary" type="reset">Скасувати зміни</button>
+              <a class="button button--secondary" href="admin.html">Повернутися до списку</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="content-section" id="preview-section" aria-labelledby="preview-heading" hidden>
+          <h2 id="preview-heading">Попередній перегляд позиції</h2>
+          <div class="preview-grid">
+            <div>
+              <h3>Картка каталогу</h3>
+              <ul class="catalog-list" id="card-preview-container"></ul>
+            </div>
+            <div>
+              <h3>Об’єкт моделі (JSON)</h3>
+              <pre class="json-preview" id="json-preview"></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer page-shell__footer" id="footer">
+      <p class="site-footer__item">Контакти: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+      <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+      <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+      <p class="site-footer__item"><a href="#top">Догори</a></p>
+    </footer>
+  </div>
+
+  <template id="movie-card-template">
+    <li class="catalog-list__item">
+      <article class="movie-card">
+        <h3 class="movie-card__title"><a class="movie-card__link" href="details.html"></a></h3>
+        <img class="movie-card__poster" src="" alt="" width="800" height="1200">
+        <p class="movie-card__meta">Додано: <time class="movie-card__date"></time></p>
+        <div class="movie-card__desc">
+          <p class="movie-card__summary"></p>
+          <p class="movie-card__full-desc" hidden></p>
+        </div>
+        <div class="movie-card__footer">
+          <div class="movie-card__badges">
+            <span class="badge badge--genre"></span>
+            <data class="status-badge"></data>
+          </div>
+          <p class="movie-card__meta">Вартість: <data class="movie-card__price"></data> · Тривалість: <data class="badge badge--duration movie-card__duration"></data></p>
+          <div class="card-actions">
+            <button class="button button--secondary" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+            <button class="button button--secondary" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+            <a class="movie-card__details-link" href="details.html">Детальніше</a>
+          </div>
+        </div>
+      </article>
+    </li>
+  </template>
+
+  <script type="module" src="js/admin-edit-page.js"></script>
+</body>
+</html>
